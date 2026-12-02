@@ -1,0 +1,11 @@
+.venv/
+appvenv*/
+venv/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+.DS_Store
+*.log
+prediction/models/*.h5
+prediction/models/keras_cache/

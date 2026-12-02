@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- レスポンシブ対応 -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>画像判定アプリ</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <div class="container py-5 text-center">
+
+        <h2 class="mb-4">画像判定します</h2>
+
+        <!-- 画像アップロードフォーム -->
+        <form method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+            </div>
+
+            <!-- プレビュー画像 -->
+            <img id="preview"
+                 style="display: none;"
+                 class="img-fluid mb-3"
+                 alt="プレビュー画像">
+
+            <br>
+
+            <button type="submit"
+                    class="btn btn-primary btn-lg">
+                判定
+            </button>
+
+        </form>
+
+        <!-- 判定結果が存在する場合 -->
+        {% if prediction %}
+
+            <div id="prediction">
+
+                <hr>
+
+                <h2 class="mb-4">判定結果</h2>
+
+                <p>
+                    あなたのアップロードした画像の
+                    判定結果は以下の通りです。
+                </p>
+
+                <!-- 判定対象の画像 -->
+                {% if img_data %}
+
+                    <img src="{{ img_data }}"
+                         class="img-fluid mb-3"
+                         alt="判定対象画像">
+                        <p class="text-muted small">モデルへ入力した224×224の画像</p>
+
+                {% endif %}
+
+                <!-- 上位5カテゴリの表示 -->
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+                            <th>カテゴリ</th>
+                            <th>確率</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in prediction %}
+
+                            <tr>
+                                <td>{{ item.1 }}</td>
+                                <td>{{ item.2|floatformat:6 }}</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+                <p class="text-muted small">予測確率はモデルの出力値です。正解を保証するものではありません。</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <script>
+
+        $(function() {
+
+            // 画像ファイルの選択イベント
+            $('#id_image').on('change', function() {
+
+                // 前回の判定結果をクリア
+                $('#prediction').text('');
+
+                // 前回のプレビューをクリア
+                $('#preview').hide();
+
+                // ファイルが選択されていない場合
+                if (!this.files.length) {
+                    return;
+                }
+
+                var input = this;
+                var file = this.files[0];
+
+                // ファイル読み込み用オブジェクト
+                var reader = new FileReader();
+
+                // 読み込み完了時の処理
+                reader.onload = function() {
+
+                    // 読み込み中に別の画像が選択された場合
+                    if (input.files[0] !== file) {
+                        return;
+                    }
+
+                    // プレビュー画像を設定
+                    $('#preview').attr('src', reader.result);
+
+                    // プレビュー画像を表示
+                    $('#preview').show();
+
+                }
+
+                // 画像ファイルを読み込む
+                reader.readAsDataURL(file);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

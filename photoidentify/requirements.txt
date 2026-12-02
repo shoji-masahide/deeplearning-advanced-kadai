@@ -1,0 +1,6 @@
+# HerokuのCPU推論専用環境。TensorFlowはローカル変換にのみ使用する。
+Django>=5.2.8,<5.3
+ai-edge-litert==2.4.1
+numpy
+Pillow>=12,<13
+gunicorn>=23,<26

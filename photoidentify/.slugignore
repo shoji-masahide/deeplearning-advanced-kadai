@@ -1,0 +1,5 @@
+.venv/
+appvenv*/
+venv/
+README.md
+prediction/tests.py

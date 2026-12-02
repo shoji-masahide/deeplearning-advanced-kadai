@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# ビルド時にTensorFlowで再取得・再変換しない。変換済みモデルを確認する。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+test -s prediction/models/vgg16_int8.tflite
+test -s prediction/models/keras_cache/models/imagenet_class_index.json
+echo "VGG16 LiteRT model and labels ready"
