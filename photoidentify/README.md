@@ -1,8 +1,4 @@
-# Djangoで画像判定アプリを作ろう｜修了課題・Heroku公開版
-
-修了課題のVGG16（ImageNet 1000カテゴリ、上位5件）をそのまま使い、解説コメント付きの完成プロジェクトにしたものです。
-教材のWeb画面・画像プレビュー・上位5件の表は維持します。7章のHeroku公開手順を修了課題用に拡張します。
-2026-11-29時点の構成候補。実際のTensorFlow推論とHerokuデプロイは未検証です。
+# Djangoで画像判定アプリを作ろう
 
 ## 1. 開発環境とモデルの準備
 
@@ -145,3 +141,6 @@ heroku ps
 - https://devcenter.heroku.com/articles/request-timeout （HTTPタイムアウト）
 - https://github.com/heroku/heroku-buildpack-python/blob/main/bin/compile （post_compileフック）
 - https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/ （Django公開設定）
+
+## 注記
+上記方法だと動作しなかったためモデルを軽量化して修正済み
